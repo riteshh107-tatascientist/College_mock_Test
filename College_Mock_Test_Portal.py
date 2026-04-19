@@ -43,16 +43,13 @@ st.markdown("""
 
 # ---------- DB CONNECTION ----------
 def get_db():
-    try:
-        return mysql.connector.connect(
-            host=st.secrets.get("DB_HOST", os.getenv("DB_HOST")),
-            user=st.secrets.get("DB_USER", os.getenv("DB_USER")),
-            password=st.secrets.get("DB_PASS", os.getenv("DB_PASS")),
-            database=st.secrets.get("DB_NAME", os.getenv("DB_NAME"))
-        )
-    except:
-        st.error("❌ Database connection failed")
-        st.stop()
+    import mysql.connector
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="Jaymahakal@@?DS",
+        database="placement_portal"
+    )
 
 # ---------- SESSION ----------
 if "user" not in st.session_state:
@@ -69,7 +66,7 @@ if st.session_state.user is None:
     choice = st.radio("Select", ["Login", "Signup"])
 
     db = get_db()
-    cursor = db.cursor()
+    st.write(db)
 
     if choice == "Signup":
         name = st.text_input("Name")
